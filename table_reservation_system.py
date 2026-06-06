@@ -63,3 +63,47 @@ class Restaurant:
                 return
 
         print(f"The {room_name} room doesn't exist.")
+
+if __name__ == '__main__':
+    restaurant_name = input("Enter restaurant name: ")
+    my_restaurant = Restaurant(restaurant_name)
+
+    while True:
+        print("\n" + "=" * 30)
+        print(f"--- RESERVATION SYSTEM: {my_restaurant.name.upper()} ---")
+        print("1 = Check available tables")
+        print("2 = Reserve a table")
+        print("3 = Cancel a reservation")
+        print("Special settings:")
+        print("4 = Add a new room")
+        print("5 = Remove a room")
+        print("=" * 30)
+
+        choice = int(input("Select an option from 1 to 5: "))
+
+        if choice == 1:
+            room_name = input("Enter the name of the room: ")
+            my_restaurant.check_seats(room_name)
+
+        if choice == 2:
+            room_name = input("Enter the name of the room: ")
+            guest_name = input("Enter the name of the guest: ")
+            table_number = int(input("Enter the number of table: "))
+            my_restaurant.make_reservation(guest_name, room_name, table_number)
+
+        if choice == 3:
+            room_name = input("Enter the name of the room: ")
+            guest_name = input("Enter the name of the guest: ")
+            my_restaurant.remove_reservation(guest_name, room_name)
+
+        if choice == 4 or choice == 5:
+            print("Attention, you are entering special settings!")
+
+            if choice == 4:
+                room_name = input("Enter the name of a new room: ")
+                places = int(input("Enter the number of seats will be:"))
+                my_restaurant.add_room(room_name, places)
+
+            if choice == 5:
+                room_name = input("Enter the name of the room: ")
+                my_restaurant.remove_room(room_name)

@@ -46,7 +46,6 @@ Upon launching, you will be prompted to name your restaurant. Then, you can choo
 **Work in progress.** This is an early version of the project. It is fully functional, but I plan to keep developing and improving it over time. 
 
 **Future planned improvements:**
-- [ ] Add a clean "Exit" option to gracefully close the application from the main menu.
 - [ ] Implement input validation (e.g., error handling to prevent crashes when non-numeric input is provided).
 - [ ] Persist reservations to an external file (so data isn't lost after closing the program).
 - [ ] Refactor and simplify the internal data structure for rooms.

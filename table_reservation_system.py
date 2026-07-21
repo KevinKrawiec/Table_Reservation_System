@@ -34,6 +34,13 @@ class Restaurant:
 
         print(f"The {room_name} room doesn't exist.")
 
+    def check_reservations(self):
+        for room in self.rooms:
+            for room_name, seats in room.items():
+                for seat_number, status in seats.items():
+                    if status != 'available':
+                        print(f"{room_name} = {seat_number}: {status}")
+
     def make_reservation(self, last_name, room_name, table):
         for room in self.rooms:
             if room_name in room:
@@ -74,9 +81,10 @@ if __name__ == '__main__':
         print("1 = Check available tables")
         print("2 = Reserve a table")
         print("3 = Cancel a reservation")
+        print("4 = Check reservations")
         print("Special settings:")
-        print("4 = Add a new room")
-        print("5 = Remove a room")
+        print("5 = Add a new room")
+        print("6 = Remove a room")
         print("=" * 30)
 
         choice = int(input("Select an option from 1 to 5: "))
@@ -96,14 +104,17 @@ if __name__ == '__main__':
             guest_name = input("Enter the name of the guest: ")
             my_restaurant.remove_reservation(guest_name, room_name)
 
-        if choice == 4 or choice == 5:
+        if choice == 4:
+            my_restaurant.check_reservations()
+
+        if choice == 5 or choice == 6:
             print("Attention, you are entering special settings!")
 
-            if choice == 4:
+            if choice == 5:
                 room_name = input("Enter the name of a new room: ")
                 places = int(input("Enter the number of seats will be:"))
                 my_restaurant.add_room(room_name, places)
 
-            if choice == 5:
+            if choice == 6:
                 room_name = input("Enter the name of the room: ")
                 my_restaurant.remove_room(room_name)
